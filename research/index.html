@@ -1,0 +1,66 @@
+---
+layout: default
+title: "Research"
+description: "Bağımsız güvenlik araştırmalarım ve koordineli bildirim süreci tamamlanan zafiyet bulguları."
+permalink: /research/
+---
+{%- assign items = site.research | sort: "date" | reverse -%}
+{%- assign cves = site.research | where_exp: "item", "item.cve" -%}
+<section class="page-hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container">
+    <p class="eyebrow"><span data-scramble>RESEARCH / ADVISORIES</span></p>
+    <h1 data-anim>Research</h1>
+    <p class="page-lead" data-anim style="--d:1">{{ page.description }}</p>
+    <div class="page-stats" data-anim style="--d:2">
+      {%- if items.size > 0 %}
+      <div><b>{{ items.size }}</b><span>ADVISORY</span></div>
+      <div><b>{{ cves.size }}</b><span>CVE</span></div>
+      {%- endif %}
+      <div><b>90</b><span>GÜN / BİLDİRİM PENCERESİ</span></div>
+      <div><b>CVD</b><span>KOORDİNELİ BİLDİRİM</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page-body">
+  <div class="container">
+    {%- if items.size > 0 %}
+    <div class="rows rlist">
+      {%- for item in items %}
+      {%- assign sev = item.severity | default: "info" | downcase %}
+      <a class="row" href="{{ item.url | relative_url }}" data-reveal style="--i:{{ forloop.index0 }}">
+        <span class="row-side"><span class="sev sev-{{ sev }}">{{ sev | upcase }}</span></span>
+        <div>
+          <h2>{{ item.title }}</h2>
+          <p>{{ item.description }}</p>
+        </div>
+        <span class="row-go">{{ item.cve | default: item.advisory_id }} · {{ item.date | date: "%Y-%m-%d" }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+
+    <div class="empty-state"{% if items.size > 0 %} style="margin-top:64px"{% endif %}>
+      {%- if items.size == 0 %}
+      <div class="term">
+        <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">~/research</span><span></span></div>
+        <div class="term-body">
+          <div class="term-line"><span class="t-prompt">❯</span> <span class="t-cmd">ls -la ./advisories</span></div>
+          <div class="term-line t-out">total 0</div>
+          <div class="term-line t-out"><span class="t-dim"># yayımlanan advisory'ler burada listelenir</span></div>
+          <div class="term-line"><span class="t-prompt">❯</span> <span class="t-caret"></span></div>
+        </div>
+      </div>
+      {%- endif %}
+      <div class="policy" id="policy">
+        <h2>Bildirim politikası</h2>
+        <ol>
+          <li><strong>Özel bildirim.</strong> Bulgu önce yalnızca ilgili üreticiye ya da program sahibine, tekrar üretilebilir adımlar ve etki analiziyle iletilir.</li>
+          <li><strong>Koordinasyon.</strong> Düzeltme süreci boyunca üreticiyle iletişimde kalınır; varsayılan yayın penceresi 90 gündür.</li>
+          <li><strong>Yayın.</strong> Advisory, düzeltme yayımlandıktan ya da süre dolduktan sonra teknik ayrıntılarıyla burada yayımlanır.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

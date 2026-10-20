@@ -1,17 +1,35 @@
 <footer class="site-footer">
-  <div class="container footer-grid">
-    <a class="brand footer-brand" href="{{ '/' | relative_url }}">
-      <span class="brand-mark" aria-hidden="true">IY</span>
-      <span class="brand-copy"><strong>İsmail Yerlikaya</strong><small>Build. Break. Learn. Document.</small></span>
-    </a>
-    <div class="footer-links" aria-label="Sosyal bağlantılar">
-      <a href="https://github.com/{{ site.author.github }}" rel="me noopener" target="_blank">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" rel="me noopener" target="_blank">LinkedIn ↗</a>
-      <a href="mailto:{{ site.author.email }}">E-posta</a>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-about">
+        <a class="brand" href="{{ '/' | relative_url }}">
+          <span class="brand-mark">{% include icon.html name="logo" %}</span>
+          <span class="brand-name">{{ site.title }}</span>
+        </a>
+        <p>Web uygulama güvenliği üzerine lab write-up'ları, zafiyet araştırmaları ve teknik notlar.</p>
+      </div>
+      <nav class="footer-cols" aria-label="Alt menü">
+        <div>
+          <p class="footer-h">İÇERİK</p>
+          <a href="{{ '/labs/' | relative_url }}">Labs</a>
+          <a href="{{ '/research/' | relative_url }}">Research</a>
+          <a href="{{ '/blog/' | relative_url }}">Blog</a>
+          <a href="{{ '/projects/' | relative_url }}">Projects</a>
+        </div>
+        <div>
+          <p class="footer-h">BAĞLANTI</p>
+          <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="me noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" target="_blank" rel="me noopener">LinkedIn ↗</a>
+          <a href="{{ '/contact/' | relative_url }}">İletişim</a>
+          <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ site.time | date: '%Y' }} {{ site.author.name }}</span>
+      <span><span class="live-dot" aria-hidden="true"></span>İstanbul <span data-clock>UTC+3</span></span>
+      <span class="kbd-hint"><kbd data-mod>Ctrl</kbd><kbd>K</kbd> ile sitede ara</span>
     </div>
   </div>
-  <div class="container footer-meta">
-    <span>© {{ 'now' | date: '%Y' }} İsmail Yerlikaya</span>
-    <span>GitHub Pages üzerinde açık kaynaklarla hazırlanmıştır.</span>
-  </div>
+  <div class="footer-mark" aria-hidden="true">YERLİKAYA</div>
 </footer>

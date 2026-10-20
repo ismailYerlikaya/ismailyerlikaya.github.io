@@ -1,22 +1,48 @@
 ---
 layout: default
 ---
-<article class="lab-article">
-  <header class="article-hero">
-    <div class="container narrow">
-      <nav class="breadcrumb" aria-label="İçerik yolu"><a href="{{ '/' | relative_url }}">Ana Sayfa</a><span>/</span><a href="{{ '/labs/' | relative_url }}">Labs</a></nav>
-      <div class="article-labels"><span class="tag">{{ page.category | default: 'Web Security' }}</span><span class="status status-{{ page.status | default: 'draft' }}">{{ page.status_label | default: 'Taslak' }}</span></div>
-      <h1>{{ page.title }}</h1>
-      <p class="page-lead">{{ page.description }}</p>
-      <dl class="article-meta">
-        <div><dt>Seviye</dt><dd>{{ page.difficulty | default: 'Başlangıç' }}</dd></div>
-        <div><dt>Ortam</dt><dd>{{ page.environment | default: 'Yerel laboratuvar' }}</dd></div>
-        <div><dt>Güncelleme</dt><dd>{{ page.last_modified_at | default: page.date | date: '%d.%m.%Y' }}</dd></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+<article data-progress>
+  <header class="article-head">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="crumbs" aria-label="İçerik yolu">
+        <a href="{{ '/' | relative_url }}">~</a><span aria-hidden="true">/</span><a href="{{ '/labs/' | relative_url }}">labs</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.slug }}</span>
+      </nav>
+      <div class="article-tags" data-anim>
+        {%- if page.category %}<span class="tag">{{ page.category }}</span>{% endif %}
+        {%- if page.platform %}<span class="tag tag-muted">{{ page.platform }}</span>{% endif %}
+      </div>
+      <h1 data-anim style="--d:1">{{ page.title }}</h1>
+      {%- if page.description %}
+      <p class="page-lead" data-anim style="--d:2">{{ page.description }}</p>
+      {%- endif %}
+      <dl class="meta-grid" data-anim style="--d:3">
+        {%- if page.platform %}<div><dt>PLATFORM</dt><dd>{{ page.platform }}</dd></div>{% endif %}
+        {%- if page.difficulty %}<div><dt>ZORLUK</dt><dd>{% include difficulty.html value=page.difficulty %}</dd></div>{% endif %}
+        <div><dt>TARİH</dt><dd><time datetime="{{ page.date | date_to_xmlschema }}">{% include date-tr.html date=page.date %}</time></dd></div>
+        <div><dt>OKUMA</dt><dd>{% include read-time.html content=content %}</dd></div>
+        {%- if page.lab_url %}<div><dt>KAYNAK</dt><dd><a href="{{ page.lab_url }}" target="_blank" rel="noopener">Lab'ı aç {% include icon.html name="external" %}</a></dd></div>{% endif %}
       </dl>
     </div>
   </header>
-  <div class="container article-grid">
-    <aside class="article-aside"><div class="aside-box"><strong>Write-up notu</strong><p>Bu içerik yalnızca izinli ve izole eğitim ortamlarında yapılan çalışmaları belgeler.</p></div></aside>
-    <div class="prose article-content">{{ content }}<div class="article-end"><span aria-hidden="true">//</span> write-up sonu</div></div>
+
+  <div class="container article-layout">
+    <div class="article-main">
+      {%- if page.tldr %}
+      <section class="tldr" aria-label="Özet">
+        <div class="tldr-head"><span>TL;DR</span><span>{{ page.category }}</span></div>
+        <dl>
+          {%- if page.tldr.vuln %}<div><dt>Zafiyet</dt><dd>{{ page.tldr.vuln | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd></div>{% endif %}
+          {%- if page.tldr.impact %}<div><dt>Etki</dt><dd>{{ page.tldr.impact | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd></div>{% endif %}
+          {%- if page.tldr.root_cause %}<div><dt>Kök neden</dt><dd>{{ page.tldr.root_cause | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd></div>{% endif %}
+          {%- if page.tldr.fix %}<div><dt>Düzeltme</dt><dd>{{ page.tldr.fix | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd></div>{% endif %}
+        </dl>
+      </section>
+      {%- endif %}
+      <div class="prose" data-toc-source>{{ content }}</div>
+      {% include article-foot.html %}
+    </div>
+    {% include article-rail.html back_url="/labs/" back_label="Tüm write-up'lar" %}
   </div>
 </article>

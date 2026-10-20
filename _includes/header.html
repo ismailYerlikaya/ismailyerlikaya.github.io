@@ -1,27 +1,28 @@
-<a class="skip-link" href="#main-content">İçeriğe geç</a>
+<a class="skip-link" href="#main">İçeriğe geç</a>
 <header class="site-header">
   <div class="container nav-wrap">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Ana sayfa">
-      <span class="brand-mark" aria-hidden="true">IY</span>
-      <span class="brand-copy">
-        <strong>İsmail Yerlikaya</strong>
-        <small>security.log</small>
-      </span>
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — ana sayfa">
+      <span class="brand-mark">{% include icon.html name="logo" %}</span>
+      <span class="brand-name">{{ site.title }}</span>
+      <span class="brand-sub">security.log</span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-      <span></span><span></span><span></span>
-      <span class="sr-only">Menüyü aç</span>
-    </button>
     <nav id="primary-nav" class="primary-nav" aria-label="Ana menü">
-      <a href="{{ '/about/' | relative_url }}" {% if page.url == '/about/' %}aria-current="page"{% endif %}>Hakkımda</a>
-      <a href="{{ '/labs/' | relative_url }}" {% if page.url contains '/labs/' %}aria-current="page"{% endif %}>Labs</a>
-      <a href="{{ '/projects/' | relative_url }}" {% if page.url == '/projects/' %}aria-current="page"{% endif %}>Projects</a>
-      <a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog/' %}aria-current="page"{% endif %}>Blog</a>
-      <a href="{{ '/contact/' | relative_url }}" {% if page.url == '/contact/' %}aria-current="page"{% endif %}>İletişim</a>
-      <button class="theme-toggle" type="button" aria-label="Renk temasını değiştir" title="Renk temasını değiştir">
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
-      </button>
+      <a href="{{ '/labs/' | relative_url }}"{% if page.url contains '/labs/' %} aria-current="page"{% endif %}>Labs</a>
+      <a href="{{ '/research/' | relative_url }}"{% if page.url contains '/research/' %} aria-current="page"{% endif %}>Research</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Blog</a>
+      <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' or page.url == '/contact/' %} aria-current="page"{% endif %}>Hakkımda</a>
     </nav>
+    <div class="nav-tools">
+      <button class="search-trigger" type="button" data-cmdk-open aria-label="Sitede ara">
+        {% include icon.html name="search" %}<span class="label">Ara</span><span class="keys"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Temayı değiştir" title="Temayı değiştir">
+        {% include icon.html name="sun" %}{% include icon.html name="moon" %}
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü">
+        <span class="bar"></span><span class="bar"></span>
+      </button>
+    </div>
   </div>
 </header>

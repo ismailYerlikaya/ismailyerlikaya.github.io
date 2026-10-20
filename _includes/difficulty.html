@@ -1,0 +1,5 @@
+{%- assign dv = include.value | default: "" | downcase -%}
+{%- assign lvl = 1 -%}
+{%- if dv contains "practitioner" or dv contains "medium" or dv contains "orta" -%}{%- assign lvl = 2 -%}{%- endif -%}
+{%- if dv contains "expert" or dv contains "hard" or dv contains "zor" or dv contains "insane" -%}{%- assign lvl = 3 -%}{%- endif -%}
+<span class="diff" data-level="{{ lvl }}"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span>{{ include.value }}</span>

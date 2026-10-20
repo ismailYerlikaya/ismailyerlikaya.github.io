@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{%- assign sev = page.severity | default: "info" | downcase -%}
+<div class="progress" aria-hidden="true"><span></span></div>
+<article data-progress>
+  <header class="article-head">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="crumbs" aria-label="İçerik yolu">
+        <a href="{{ '/' | relative_url }}">~</a><span aria-hidden="true">/</span><a href="{{ '/research/' | relative_url }}">research</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.advisory_id | default: page.slug }}</span>
+      </nav>
+      <div class="article-tags" data-anim>
+        <span class="sev sev-{{ sev }}">{{ sev | upcase }}</span>
+        {%- if page.cve %}<span class="tag">{{ page.cve }}</span>{% endif %}
+        {%- if page.status %}<span class="tag tag-muted">{{ page.status }}</span>{% endif %}
+      </div>
+      <h1 data-anim style="--d:1">{{ page.title }}</h1>
+      {%- if page.description %}
+      <p class="page-lead" data-anim style="--d:2">{{ page.description }}</p>
+      {%- endif %}
+      <dl class="meta-grid" data-anim style="--d:3">
+        {%- if page.advisory_id %}<div><dt>ID</dt><dd>{{ page.advisory_id }}</dd></div>{% endif %}
+        {%- if page.vendor or page.product %}<div><dt>ÜRÜN</dt><dd>{{ page.vendor }}{% if page.vendor and page.product %} · {% endif %}{{ page.product }}</dd></div>{% endif %}
+        {%- if page.affected %}<div><dt>ETKİLENEN</dt><dd>{{ page.affected }}</dd></div>{% endif %}
+        {%- if page.fixed %}<div><dt>DÜZELTİLDİ</dt><dd>{{ page.fixed }}</dd></div>{% endif %}
+        {%- if page.cvss %}<div><dt>CVSS</dt><dd class="cvss"><b>{{ page.cvss }}</b>{% if page.cvss_vector %}<code title="{{ page.cvss_vector }}">{{ page.cvss_vector | split: '/' | first }}</code>{% endif %}</dd></div>{% endif %}
+        {%- if page.cwe %}<div><dt>CWE</dt><dd>{{ page.cwe }}</dd></div>{% endif %}
+        <div><dt>YAYIN</dt><dd><time datetime="{{ page.date | date_to_xmlschema }}">{% include date-tr.html date=page.date %}</time></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="container article-layout">
+    <div class="article-main">
+      <div class="prose" data-toc-source>
+        {{ content }}
+        {%- if page.cvss_vector %}
+        <p><strong>CVSS vektörü:</strong> <code>{{ page.cvss_vector }}</code></p>
+        {%- endif %}
+        {%- if page.timeline %}
+        <h2 id="zaman-cizelgesi">Zaman çizelgesi</h2>
+        <ol class="timeline">
+          {%- for item in page.timeline %}
+          <li><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y-%m-%d' }}</time><span>{{ item.event }}</span></li>
+          {%- endfor %}
+        </ol>
+        {%- endif %}
+      </div>
+      {% include article-foot.html %}
+    </div>
+    {% include article-rail.html back_url="/research/" back_label="Tüm araştırmalar" %}
+  </div>
+</article>

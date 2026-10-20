@@ -1,0 +1,38 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+{%- assign labs = site.labs | sort: "order" | reverse -%}
+{%- assign research = site.research | sort: "date" | reverse -%}
+{
+  "pages": [
+    { "title": "Ana sayfa", "url": {{ "/" | relative_url | jsonify }} },
+    { "title": "Labs — tüm write-up'lar", "url": {{ "/labs/" | relative_url | jsonify }} },
+    { "title": "Research — advisory'ler", "url": {{ "/research/" | relative_url | jsonify }} },
+    { "title": "Blog", "url": {{ "/blog/" | relative_url | jsonify }} },
+    { "title": "Projects", "url": {{ "/projects/" | relative_url | jsonify }} },
+    { "title": "Hakkımda", "url": {{ "/about/" | relative_url | jsonify }} },
+    { "title": "İletişim", "url": {{ "/contact/" | relative_url | jsonify }} }
+  ],
+  "labs": [
+    {%- for doc in labs %}
+    {%- capture meta %}{{ doc.category }} · {{ doc.platform }}{% endcapture %}
+    {%- capture text %}{{ doc.description }} {{ doc.category }} {{ doc.platform }} {{ doc.difficulty }} {{ doc.tags | join: " " }}{% endcapture %}
+    { "title": {{ doc.title | jsonify }}, "url": {{ doc.url | relative_url | jsonify }}, "date": {{ doc.date | date: "%Y-%m-%d" | jsonify }}, "meta": {{ meta | strip | jsonify }}, "text": {{ text | strip | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "research": [
+    {%- for doc in research %}
+    {%- capture meta %}{{ doc.severity | upcase }} · {{ doc.cve | default: doc.advisory_id }}{% endcapture %}
+    {%- capture text %}{{ doc.description }} {{ doc.cve }} {{ doc.advisory_id }} {{ doc.vendor }} {{ doc.product }} {{ doc.cwe }} {{ doc.tags | join: " " }}{% endcapture %}
+    { "title": {{ doc.title | jsonify }}, "url": {{ doc.url | relative_url | jsonify }}, "date": {{ doc.date | date: "%Y-%m-%d" | jsonify }}, "meta": {{ meta | strip | jsonify }}, "text": {{ text | strip | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "posts": [
+    {%- for doc in site.posts %}
+    {%- capture text %}{{ doc.description }} {{ doc.tags | join: " " }}{% endcapture %}
+    { "title": {{ doc.title | jsonify }}, "url": {{ doc.url | relative_url | jsonify }}, "date": {{ doc.date | date: "%Y-%m-%d" | jsonify }}, "meta": {{ doc.date | date: "%Y-%m-%d" | jsonify }}, "text": {{ text | strip | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}

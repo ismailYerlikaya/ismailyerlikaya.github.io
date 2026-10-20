@@ -1,0 +1,44 @@
+# Ana sayfa terminali, Hakkımda sayfası ve "şu an" etiketi bu dosyadan beslenir.
+# Bir şey değiştiğinde yalnızca bu dosyayı güncellemen yeterli.
+
+role: "Web Application Security"
+location: "Türkiye · UTC+3"
+
+program: "BAKKA Siber Vatan"
+
+now:
+  label: "PortSwigger Web Security Academy"
+  url: "https://portswigger.net/web-security"
+
+focus:
+  - title: "Web Application Security"
+    detail: "Injection, XSS, SSRF ve istemci tarafı zafiyet sınıfları"
+  - title: "Authentication & Access Control"
+    detail: "Oturum yönetimi, IDOR ve yetki atlatma senaryoları"
+  - title: "API Security"
+    detail: "REST uçları, token yapıları ve iş mantığı hataları"
+  - title: "Secure Code Review"
+    detail: "PHP ve JavaScript kod tabanlarında kaynak kod analizi"
+
+stack:
+  - group: "Araçlar"
+    items: ["Burp Suite", "Linux", "Git"]
+  - group: "Geliştirme"
+    items: ["JavaScript", "PHP", "Flutter / Dart"]
+
+# Ana sayfadaki kayan konu şeridi
+topics:
+  - "SQL Injection"
+  - "Cross-Site Scripting"
+  - "Access Control"
+  - "Authentication"
+  - "SSRF"
+  - "Path Traversal"
+  - "OS Command Injection"
+  - "Business Logic"
+  - "JWT"
+  - "OAuth 2.0"
+  - "CSRF"
+  - "XXE"
+  - "Race Conditions"
+  - "API Testing"

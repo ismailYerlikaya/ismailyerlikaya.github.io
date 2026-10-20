@@ -1,0 +1,36 @@
+---
+title: "İletişim"
+eyebrow: "CONTACT"
+description: "Zafiyet bildirimi, iş birliği ya da teknik bir konu için bana ulaşabilirsin."
+permalink: /contact/
+wide: true
+prose: false
+---
+<div class="contact-grid">
+  <a class="card contact-card spot" href="mailto:{{ site.author.email }}" data-reveal style="--i:0">
+    <div class="card-top"><span class="contact-icon">{% include icon.html name="mail" %}</span><span class="card-go" aria-hidden="true">↗</span></div>
+    <div class="card-body"><h3>E-posta</h3><p>{{ site.author.email }}</p></div>
+  </a>
+  <a class="card contact-card spot" href="https://github.com/{{ site.author.github }}" target="_blank" rel="me noopener" data-reveal style="--i:1">
+    <div class="card-top"><span class="contact-icon">{% include icon.html name="github" %}</span><span class="card-go" aria-hidden="true">↗</span></div>
+    <div class="card-body"><h3>GitHub</h3><p>@{{ site.author.github }}</p></div>
+  </a>
+  <a class="card contact-card spot" href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" target="_blank" rel="me noopener" data-reveal style="--i:2">
+    <div class="card-top"><span class="contact-icon">{% include icon.html name="linkedin" %}</span><span class="card-go" aria-hidden="true">↗</span></div>
+    <div class="card-body"><h3>LinkedIn</h3><p>{{ site.author.name }}</p></div>
+  </a>
+</div>
+<div class="contact-hero-mail" data-reveal>
+  <button class="btn btn-ghost email-btn" type="button" data-copy="{{ site.author.email }}" data-copy-msg="E-posta adresi kopyalandı">{% include icon.html name="copy" %}Adresi kopyala</button>
+</div>
+
+<section class="disclosure" id="disclosure">
+  <div>
+    <p class="eyebrow"><span data-scramble>SECURITY</span></p>
+    <h2>Güvenlik bildirimi</h2>
+  </div>
+  <div class="prose">
+    <p>Bu sitede ya da projelerimde bir güvenlik açığı bulduysan, ayrıntıları herkese açık bir issue yerine doğrudan e-posta ile iletmeni rica ederim. Etkilenen adresi, tekrar üretme adımlarını ve olası etkiyi içeren bir bildirim en hızlı değerlendirilen bildirimdir.</p>
+    <p>Kendi bulgularımda izlediğim süreç <a href="{{ '/research/#policy' | relative_url }}">bildirim politikasında</a> açıklanmıştır. Makine tarafından okunabilir iletişim bilgisi: <a href="{{ '/.well-known/security.txt' | relative_url }}"><code>/.well-known/security.txt</code></a></p>
+  </div>
+</section>

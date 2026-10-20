@@ -1,16 +1,53 @@
 ---
 layout: default
-title: "Cybersecurity Labs"
-description: "İzinli eğitim ortamlarında tamamlanan siber güvenlik laboratuvarları ve teknik çözüm notları."
+title: "Labs"
+description: "Çözdüğüm lab'ların adım adım teknik analizleri: keşif, istismar, kök neden ve düzeltme."
 permalink: /labs/
 ---
-<section class="page-hero labs-hero"><div class="container narrow"><p class="eyebrow">LAB ARCHIVE</p><h1>Cybersecurity Labs</h1><p class="page-lead">Her çalışma; amaç, ortam, analiz, uygulama adımları ve öğrenilen derslerle birlikte belgelenir.</p><div class="ethics-note"><strong>Etik kullanım:</strong> Bu içerikler yalnızca sahip olunan veya açıkça test izni verilen sistemlerde uygulanmalıdır.</div></div></section>
-<section class="page-body"><div class="container">
-  <div class="archive-toolbar"><span>{{ site.labs | size }} çalışma</span><span>Başlangıç koleksiyonu · Taslak</span></div>
-  <div class="archive-grid">
-    {% assign sorted_labs = site.labs | sort: 'order' %}
-    {% for lab in sorted_labs %}
-    <a class="archive-card" href="{{ lab.url | relative_url }}"><div class="archive-index">{{ lab.order | prepend: '0' | slice: -2, 2 }}</div><div class="archive-content"><div class="article-labels"><span class="tag">{{ lab.category }}</span><span class="status status-{{ lab.status }}">{{ lab.status_label }}</span></div><h2>{{ lab.short_title | default: lab.title }}</h2><p>{{ lab.description }}</p><div class="card-meta"><span>{{ lab.difficulty }} · {{ lab.environment }}</span><span>Write-up →</span></div></div></a>
-    {% endfor %}
+{%- assign labs = site.labs | sort: "order" | reverse -%}
+{%- assign cats = site.labs | map: "category" | uniq | sort -%}
+{%- assign plats = site.labs | map: "platform" | uniq -%}
+<section class="page-hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container">
+    <p class="eyebrow"><span data-scramble>LABS / WRITE-UPS</span></p>
+    <h1 data-anim>Write-ups</h1>
+    <p class="page-lead" data-anim style="--d:1">{{ page.description }}</p>
+    <div class="page-stats" data-anim style="--d:2">
+      <div><b>{{ labs.size }}</b><span>WRITE-UP</span></div>
+      <div><b>{{ cats.size }}</b><span>KATEGORİ</span></div>
+      <div><b>{{ plats.size }}</b><span>PLATFORM</span></div>
+    </div>
   </div>
-</div></section>
+</section>
+
+<section class="page-body">
+  <div class="container" data-filter-scope>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Kategoriye göre filtrele">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Tümü <span>{{ labs.size }}</span></button>
+        {%- for c in cats %}
+        {%- assign count = site.labs | where: "category", c | size %}
+        <button class="chip" type="button" data-filter="{{ c | slugify }}" aria-pressed="false">{{ c }} <span>{{ count }}</span></button>
+        {%- endfor %}
+      </div>
+      <label class="filter-input">{% include icon.html name="search" %}<span class="sr-only">Write-up'larda ara</span><input type="search" placeholder="Filtrele: başlık, etiket, platform…" data-filter-input></label>
+    </div>
+
+    <div class="ltable">
+      <div class="lhead" aria-hidden="true"><span>#</span><span>WRITE-UP</span><span>KATEGORİ</span><span class="col-plat">PLATFORM</span><span>ZORLUK</span><span style="text-align:right">TARİH</span></div>
+      {%- for lab in labs %}
+      {%- capture hay %}{{ lab.title }} {{ lab.description }} {{ lab.category }} {{ lab.platform }} {{ lab.tags | join: " " }}{% endcapture %}
+      <a class="lrow" href="{{ lab.url | relative_url }}" data-item data-category="{{ lab.category | slugify }}" data-search="{{ hay | strip_newlines | escape }}">
+        <span class="lrow-idx">{{ lab.order | prepend: "00" | slice: -2, 2 }}</span>
+        <span class="lrow-main"><span class="lrow-title">{{ lab.title }}</span><span class="lrow-desc">{{ lab.description }}</span></span>
+        <span class="lrow-cat"><span class="tag">{{ lab.category }}</span></span>
+        <span class="lrow-plat">{{ lab.platform }}</span>
+        <span class="lrow-diff">{% include difficulty.html value=lab.difficulty %}</span>
+        <time class="lrow-date" datetime="{{ lab.date | date_to_xmlschema }}">{{ lab.date | date: "%Y-%m-%d" }}</time>
+      </a>
+      {%- endfor %}
+      <p class="lempty" data-empty hidden>Bu filtreyle eşleşen write-up yok.</p>
+    </div>
+  </div>
+</section>

@@ -2,28 +2,33 @@
 <html lang="{{ site.lang | default: 'tr-TR' }}" data-theme="dark">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#07111f">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#08090b">
     <script>
-      (function () {
-        var saved = localStorage.getItem('iy-theme');
-        var preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        document.documentElement.dataset.theme = saved || preferred;
-      }());
+      (function (d) {
+        var r = d.documentElement, t = null;
+        try { t = localStorage.getItem('iy-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        r.setAttribute('data-theme', t);
+        r.className += ' js';
+        if (t === 'light') d.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f6f2');
+      })(document);
     </script>
     {% seo %}
     {% feed_meta %}
-    {% assign asset_version = site.github.build_revision | default: '20261015' %}
+    {%- assign asset_version = site.time | date: '%s' %}
     <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap">
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ asset_version }}">
-  </head>
-  <body class="{% if page.body_class %}{{ page.body_class }}{% endif %}">
-    {% include header.html %}
-    <main id="main-content">{{ content }}</main>
-    {% include footer.html %}
     <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ asset_version }}" defer></script>
+  </head>
+  <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+    {% include header.html %}
+    <main id="main">{{ content }}</main>
+    {% include footer.html %}
+    {% include cmdk.html %}
   </body>
 </html>

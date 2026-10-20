@@ -1,0 +1,27 @@
+---
+title: "Projects"
+eyebrow: "BUILD LOG"
+description: "Öğrenirken geliştirdiğim araçlar, uygulamalar ve açık kaynak çalışmalar."
+permalink: /projects/
+wide: true
+prose: false
+---
+<div class="project-grid">
+  {%- for p in site.data.projects %}
+  {%- if p.url %}<a class="card project spot{% if forloop.first %} is-featured{% endif %}" href="{{ p.url }}" target="_blank" rel="noopener" data-reveal style="--i:{{ forloop.index0 }}">
+  {%- else %}<article class="card project spot{% if forloop.first %} is-featured{% endif %}" data-reveal style="--i:{{ forloop.index0 }}">{% endif %}
+    <span class="card-index" aria-hidden="true">{{ forloop.index | prepend: "0" }}</span>
+    <div class="card-top"><span class="state state-{{ p.state }}">{{ p.status }}</span><span>{{ p.kind }}</span></div>
+    <div class="card-body">
+      <h2>{{ p.name }}</h2>
+      <p>{{ p.description }}</p>
+      <ul class="tech">{% for t in p.tech %}<li>{{ t }}</li>{% endfor %}</ul>
+    </div>
+    {%- if p.url %}
+    <div class="card-foot"><span>Kaynak kodu</span><span class="card-go" aria-hidden="true">↗</span></div>
+  </a>
+    {%- else %}
+  </article>
+    {%- endif %}
+  {%- endfor %}
+</div>

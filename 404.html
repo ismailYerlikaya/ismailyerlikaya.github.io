@@ -1,6 +1,27 @@
 ---
 layout: default
-title: "Sayfa Bulunamadı"
+title: "404 — Sayfa bulunamadı"
 permalink: /404.html
+sitemap: false
 ---
-<section class="not-found"><div class="container narrow"><p class="error-code">404</p><h1>Bu endpoint yanıt vermiyor.</h1><p>Aradığın sayfa taşınmış, silinmiş veya hiç var olmamış olabilir.</p><a class="button button-primary" href="{{ '/' | relative_url }}">Ana sayfaya dön →</a></div></section>
+<section class="notfound">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container narrow">
+    <div class="term" data-anim>
+      <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">ismail@sec: ~</span><span></span></div>
+      <div class="term-body">
+        <div class="term-line"><span class="t-prompt">❯</span> <span class="t-cmd">curl -I {{ site.url }}<span data-path></span></span></div>
+        <div class="term-line t-out">HTTP/2 <span class="t-err">404</span> Not Found</div>
+        <div class="term-line t-out">content-type: text/html; charset=utf-8</div>
+        <div class="term-line t-out">x-hint: <span class="t-acc">Ctrl+K</span> ile sitede arama yapabilirsin</div>
+        <div class="term-line"><span class="t-prompt">❯</span> <span class="t-caret"></span></div>
+      </div>
+    </div>
+    <h1 data-anim style="--d:1">Bu uç nokta yanıt vermiyor.</h1>
+    <p data-anim style="--d:2">Aradığın sayfa taşınmış, silinmiş ya da hiç var olmamış olabilir.</p>
+    <div class="hero-actions" data-anim style="--d:3">
+      <a class="btn btn-primary" href="{{ '/' | relative_url }}">Ana sayfaya dön {% include icon.html name="arrow" %}</a>
+      <button class="btn btn-ghost" type="button" data-cmdk-open>{% include icon.html name="search" %}Sitede ara</button>
+    </div>
+  </div>
+</section>

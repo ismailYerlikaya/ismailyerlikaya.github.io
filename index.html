@@ -1,80 +1,164 @@
 ---
 layout: default
-title: "İsmail Yerlikaya — Cybersecurity Labs & Technical Notes"
-description: "Siber güvenlik laboratuvar çözümleri, teknik write-up'lar, projeler ve öğrenme notları."
 body_class: home
 ---
-<section class="hero">
+{%- assign labs = site.labs | sort: "order" | reverse -%}
+{%- assign research = site.research | sort: "date" | reverse -%}
+{%- assign stream = site.labs | concat: site.posts | concat: site.research | sort: "date" | reverse -%}
+{%- assign profile = site.data.profile -%}
+{%- assign n = 2 -%}
+
+<section class="hero" data-spot-area>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="grid-spot" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <div class="availability"><span></span> Öğreniyor, test ediyor, belgeliyorum.</div>
-      <p class="eyebrow">CYBERSECURITY · DEVELOPMENT · NOTES</p>
-      <h1>Siber güvenliği yalnızca öğrenmiyorum. <em>Belgeliyorum.</em></h1>
-      <p class="hero-lead">Merhaba, ben İsmail. İzinli laboratuvar ortamlarında çalışıyor; öğrendiklerimi sade, tekrar edilebilir teknik write-up’lara dönüştürüyorum.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="{{ '/labs/' | relative_url }}">Lab notlarını incele <span>→</span></a>
-        <a class="button button-secondary" href="{{ '/about/' | relative_url }}">Hakkımda</a>
-      </div>
-      <ul class="hero-facts" aria-label="Odak alanları">
-        <li><strong>01</strong><span>Web<br>Security</span></li>
-        <li><strong>02</strong><span>Secure<br>Development</span></li>
-        <li><strong>03</strong><span>Continuous<br>Learning</span></li>
-      </ul>
-    </div>
-    <div class="terminal-card" aria-label="Terminal görünümünde profil özeti">
-      <div class="terminal-top"><span></span><span></span><span></span><small>ismail@security:~</small></div>
-      <div class="terminal-body">
-        <p><b>$</b> whoami</p><p class="terminal-output">İsmail Yerlikaya</p>
-        <p><b>$</b> cat focus.txt</p><p class="terminal-output accent">web-security<br>application-security<br>technical-writing</p>
-        <p><b>$</b> status --current</p><p class="terminal-output"><span class="prompt-ok">●</span> building in public</p>
-        <p><b>$</b> <span class="cursor">_</span></p>
-      </div>
-      <div class="terminal-foot"><span>TR · UTC+3</span><span>secure by curiosity</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section labs-preview">
-  <div class="container">
-    <div class="section-heading"><div><p class="eyebrow">FIELD NOTES / 01</p><h2>Cybersecurity Labs</h2></div><a class="text-link" href="{{ '/labs/' | relative_url }}">Tüm lab’ları gör <span>→</span></a></div>
-    <div class="card-grid">
-      {% assign sorted_labs = site.labs | sort: 'order' %}
-      {% for lab in sorted_labs limit: 4 %}
-      <a class="lab-card" href="{{ lab.url | relative_url }}">
-        <div class="card-top"><span class="card-number">{{ lab.order | prepend: '0' | slice: -2, 2 }}</span><span class="tag">{{ lab.category }}</span></div>
-        <h3>{{ lab.short_title | default: lab.title }}</h3><p>{{ lab.description }}</p>
-        <div class="card-meta"><span>{{ lab.difficulty }}</span><span class="card-arrow">↗</span></div>
+      <a class="pill" href="{{ profile.now.url }}" target="_blank" rel="noopener" data-anim>
+        <span class="live-dot" aria-hidden="true"></span><span class="pill-label">ŞU AN</span><b>{{ profile.now.label }}</b>{% include icon.html name="arrow" %}
       </a>
-      {% endfor %}
+      <p class="eyebrow"><span data-scramble>OFFENSIVE WEB SECURITY</span></p>
+      <h1 class="display" data-anim style="--d:1">Web uygulamalarına <span class="serif-em">saldırgan gözüyle</span> bakıyorum.</h1>
+      <p class="hero-lead" data-anim style="--d:2">Ben <strong>{{ site.author.name }}</strong>. Web uygulama güvenliği üzerine çalışıyorum; çözdüğüm lab'ları, bulduğum zafiyetleri ve teknik notlarımı burada keşiften düzeltmeye kadar uçtan uca write-up'lar olarak yayınlıyorum.</p>
+      <div class="hero-actions" data-anim style="--d:3">
+        <a class="btn btn-primary" href="{{ '/labs/' | relative_url }}">Write-up'ları incele {% include icon.html name="arrow" %}</a>
+        <a class="btn btn-ghost" href="{{ '/about/' | relative_url }}">Hakkımda</a>
+        <span class="hero-hint"><kbd data-mod>Ctrl</kbd><kbd>K</kbd> ile ara</span>
+      </div>
+    </div>
+
+    <div class="term-wrap" data-anim style="--d:2">
+      <div class="term" data-term>
+        <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">ismail@sec: ~</span><span></span></div>
+        <div class="term-body">
+          <div class="term-line t-cmdline"><span class="t-prompt">❯</span> <span class="t-cmd" data-type>whoami</span></div>
+          <div class="term-line t-out"><span class="t-hl">{{ site.author.name | downcase }}</span> — {{ profile.role | downcase }}</div>
+          <div class="term-line t-cmdline"><span class="t-prompt">❯</span> <span class="t-cmd" data-type>cat focus.txt</span></div>
+          <div class="term-line t-out">injection · access control · auth · api</div>
+          <div class="term-line t-cmdline"><span class="t-prompt">❯</span> <span class="t-cmd" data-type>ls ~/</span></div>
+          <div class="term-line t-out"><span class="t-acc">labs/</span> {{ site.labs.size }}   <span class="t-acc">research/</span> {{ site.research.size }}   <span class="t-acc">blog/</span> {{ site.posts.size }}</div>
+          <div class="term-line t-cmdline"><span class="t-prompt">❯</span> <span class="t-cmd" data-type>tail -n 3 changelog</span></div>
+          {%- for doc in stream limit: 3 %}
+          <div class="term-line t-out"><span class="t-dim">{{ doc.date | date: "%Y-%m-%d" }}</span>  {% case doc.collection %}{% when "posts" %}blog{% when "research" %}adv {% else %}lab {% endcase %} <span class="t-hl">{{ doc.short_title | default: doc.title }}</span></div>
+          {%- endfor %}
+          <div class="term-line t-cmdline"><span class="t-prompt">❯</span> <span class="t-caret"></span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section split-section">
-  <div class="container split-grid">
-    <div><p class="eyebrow">CURRENT FOCUS / 02</p><h2>Öğrenmeyi görünür bir sürece dönüştürüyorum.</h2></div>
-    <div class="focus-list">
-      <div class="focus-item"><span>01</span><div><h3>Analiz</h3><p>Problemi, saldırı yüzeyini ve beklenen davranışı önce anlamlandırıyorum.</p></div></div>
-      <div class="focus-item"><span>02</span><div><h3>Uygulama</h3><p>Adımları izole ve izinli ortamlarda tekrar ederek teknik ayrıntıları kaydediyorum.</p></div></div>
-      <div class="focus-item"><span>03</span><div><h3>Dokümantasyon</h3><p>Sonucu değil, düşünme sürecini ve alınan dersleri de açıkça yazıyorum.</p></div></div>
-    </div>
+<div class="ticker" role="marquee" aria-label="Çalışma konuları">
+  <div class="ticker-track">
+    <div class="ticker-group">{% for t in profile.topics %}<span>{{ t }}</span>{% endfor %}</div>
+    <div class="ticker-group" aria-hidden="true">{% for t in profile.topics %}<span>{{ t }}</span>{% endfor %}</div>
   </div>
-</section>
+</div>
 
-<section class="section notes-preview">
+<section class="section" id="labs">
   <div class="container">
-    <div class="section-heading"><div><p class="eyebrow">RECENT LOGS / 03</p><h2>Blog & Teknik Notlar</h2></div><a class="text-link" href="{{ '/blog/' | relative_url }}">Arşive git <span>→</span></a></div>
-    <div class="notes-list">
-      {% for post in site.posts limit: 3 %}
-      <a href="{{ post.url | relative_url }}" class="note-row"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.%Y' }}</time><div><h3>{{ post.title }}</h3><p>{{ post.description }}</p></div><span>↗</span></a>
-      {% endfor %}
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><b>01</b><span data-scramble>LABS</span></p>
+        <h2 data-reveal>Son write-up'lar</h2>
+        <p data-reveal style="--i:1">Her write-up aynı iskeleti izler: keşif, analiz, istismar, kök neden ve düzeltme.</p>
+      </div>
+      <a class="link-arrow" href="{{ '/labs/' | relative_url }}" data-reveal>Tüm write-up'lar ({{ site.labs.size }}) {% include icon.html name="arrow" %}</a>
+    </div>
+    <div class="wgrid">
+      {%- for lab in labs limit: 4 %}
+      <a class="card wcard spot" href="{{ lab.url | relative_url }}" data-reveal style="--i:{{ forloop.index0 }}">
+        <span class="card-index" aria-hidden="true">{{ lab.order | prepend: "00" | slice: -2, 2 }}</span>
+        <div class="card-top"><span class="platform">{{ lab.platform }}</span><time datetime="{{ lab.date | date_to_xmlschema }}">{{ lab.date | date: "%Y-%m-%d" }}</time></div>
+        <div class="card-body">
+          <span class="tag">{{ lab.category }}</span>
+          <h3>{{ lab.title }}</h3>
+          <p>{{ lab.description }}</p>
+        </div>
+        <div class="card-foot">{% include difficulty.html value=lab.difficulty %}<span>{% include read-time.html content=lab.content %}</span><span class="card-go" aria-hidden="true">↗</span></div>
+      </a>
+      {%- endfor %}
     </div>
   </div>
 </section>
 
-<section class="section final-cta">
-  <div class="container cta-box">
-    <p class="eyebrow">LET’S CONNECT</p><h2>Bir proje, fikir veya teknik sohbet?</h2><p>GitHub ve LinkedIn üzerinden bağlantı kurabilir, çalışmalarımı takip edebilirsin.</p>
-    <div class="hero-actions"><a class="button button-primary" href="{{ '/contact/' | relative_url }}">İletişime geç <span>→</span></a><a class="button button-secondary" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub profili ↗</a></div>
+<section class="section section-line">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><b>02</b><span data-scramble>METODOLOJİ</span></p>
+        <h2 data-reveal>Bayrağı almak yetmez; <span class="serif-em">nedenini</span> anlamak gerekir.</h2>
+      </div>
+    </div>
+    <ol class="method">
+      <li class="method-step" data-reveal style="--i:0"><span class="method-num">01 / RECON</span><h3>Keşif</h3><p>Uygulamanın saldırı yüzeyini çıkarırım: uç noktalar, parametreler, roller ve güven sınırları.</p></li>
+      <li class="method-step" data-reveal style="--i:1"><span class="method-num">02 / ANALYSIS</span><h3>Analiz</h3><p>Beklenen davranış ile gerçek davranış arasındaki farkı ararım; her hipotezi istek ve yanıt düzeyinde doğrularım.</p></li>
+      <li class="method-step" data-reveal style="--i:2"><span class="method-num">03 / EXPLOIT</span><h3>İstismar</h3><p>Etkiyi en küçük ve tekrar üretilebilir PoC ile kanıtlarım; gereğinden fazlasıyla değil.</p></li>
+      <li class="method-step" data-reveal style="--i:3"><span class="method-num">04 / REMEDIATION</span><h3>Düzeltme</h3><p>Kök nedeni ve kalıcı düzeltmeyi yazarım. Savunma tarafı olmayan bir write-up eksik kalır.</p></li>
+    </ol>
+  </div>
+</section>
+
+{%- if research.size > 0 %}
+{%- assign n = n | plus: 1 %}
+<section class="section section-line">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><b>{{ n | prepend: "0" }}</b><span data-scramble>RESEARCH</span></p>
+        <h2 data-reveal>Son advisory'ler</h2>
+      </div>
+      <a class="link-arrow" href="{{ '/research/' | relative_url }}" data-reveal>Tüm araştırmalar {% include icon.html name="arrow" %}</a>
+    </div>
+    <div class="rows rlist">
+      {%- for item in research limit: 3 %}
+      {%- assign sev = item.severity | default: "info" | downcase %}
+      <a class="row" href="{{ item.url | relative_url }}" data-reveal style="--i:{{ forloop.index0 }}">
+        <span class="row-side"><span class="sev sev-{{ sev }}">{{ sev | upcase }}</span></span>
+        <div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+        <span class="row-go">{{ item.cve | default: item.advisory_id }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if site.posts.size > 0 %}
+{%- assign n = n | plus: 1 %}
+<section class="section section-line">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><b>{{ n | prepend: "0" }}</b><span data-scramble>BLOG</span></p>
+        <h2 data-reveal>Notlar ve kısa yazılar</h2>
+      </div>
+      <a class="link-arrow" href="{{ '/blog/' | relative_url }}" data-reveal>Arşiv {% include icon.html name="arrow" %}</a>
+    </div>
+    <div class="rows">
+      {%- for post in site.posts limit: 4 %}
+      <a class="row" href="{{ post.url | relative_url }}" data-reveal style="--i:{{ forloop.index0 }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <div><h3>{{ post.title }}</h3><p>{{ post.description }}</p></div>
+        <span class="row-go">oku →</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section cta">
+  <div class="container">
+    <div class="cta-box spot" data-reveal>
+      <div class="grid-bg" aria-hidden="true"></div>
+      <p class="eyebrow"><span data-scramble>İLETİŞİM</span></p>
+      <h2>Bir bulgu, bir lab ya da <span class="serif-em">bir fikir</span> mi var?</h2>
+      <p>Zafiyet bildirimleri, iş birliği teklifleri ya da teknik bir tartışma için yazabilirsin.</p>
+      <div class="cta-actions">
+        <button class="btn btn-primary email-btn" type="button" data-copy="{{ site.author.email }}" data-copy-msg="E-posta adresi kopyalandı">{% include icon.html name="copy" %}{{ site.author.email }}</button>
+        <a class="btn btn-ghost" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">{% include icon.html name="github" %}GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" target="_blank" rel="noopener">{% include icon.html name="linkedin" %}LinkedIn</a>
+      </div>
+    </div>
   </div>
 </section>

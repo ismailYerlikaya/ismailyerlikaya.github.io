@@ -1,15 +1,34 @@
 ---
 layout: default
 ---
-<article>
-  <header class="article-hero">
-    <div class="container narrow">
-      <nav class="breadcrumb" aria-label="İçerik yolu"><a href="{{ '/' | relative_url }}">Ana Sayfa</a><span>/</span><a href="{{ '/blog/' | relative_url }}">Blog</a></nav>
-      <p class="eyebrow">Teknik Not</p>
-      <h1>{{ page.title }}</h1>
-      {% if page.description %}<p class="page-lead">{{ page.description }}</p>{% endif %}
-      <p class="post-date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time> · {{ page.read_time | default: '4 dk okuma' }}</p>
+<div class="progress" aria-hidden="true"><span></span></div>
+<article data-progress>
+  <header class="article-head">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="crumbs" aria-label="İçerik yolu">
+        <a href="{{ '/' | relative_url }}">~</a><span aria-hidden="true">/</span><a href="{{ '/blog/' | relative_url }}">blog</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.slug }}</span>
+      </nav>
+      <div class="article-tags" data-anim>
+        <span class="tag">{{ page.kind | default: "Not" }}</span>
+      </div>
+      <h1 data-anim style="--d:1">{{ page.title }}</h1>
+      {%- if page.description %}
+      <p class="page-lead" data-anim style="--d:2">{{ page.description }}</p>
+      {%- endif %}
+      <dl class="meta-grid" data-anim style="--d:3">
+        <div><dt>TARİH</dt><dd><time datetime="{{ page.date | date_to_xmlschema }}">{% include date-tr.html date=page.date %}</time></dd></div>
+        <div><dt>OKUMA</dt><dd>{% include read-time.html content=content %}</dd></div>
+        <div><dt>YAZAR</dt><dd>{{ page.author | default: site.author.name }}</dd></div>
+      </dl>
     </div>
   </header>
-  <div class="container narrow prose article-content">{{ content }}</div>
+
+  <div class="container article-layout">
+    <div class="article-main">
+      <div class="prose" data-toc-source>{{ content }}</div>
+      {% include article-foot.html %}
+    </div>
+    {% include article-rail.html back_url="/blog/" back_label="Tüm yazılar" %}
+  </div>
 </article>

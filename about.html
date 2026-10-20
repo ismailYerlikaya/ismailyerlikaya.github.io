@@ -1,0 +1,57 @@
+---
+title: "Hakkımda"
+eyebrow: "WHOAMI"
+description: "Yazılım geliştirme geçmişiyle web uygulama güvenliği üzerine çalışıyorum."
+permalink: /about/
+wide: true
+prose: false
+---
+{%- assign profile = site.data.profile -%}
+<div class="about-layout">
+  <aside class="id-card spot" data-reveal>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="id-top"><span>PROFILE</span><span>{{ site.time | date: "%Y" }}</span></div>
+    <span class="id-mark">{% include icon.html name="logo" %}</span>
+    <h2>{{ site.author.name }}</h2>
+    <p class="id-role">{{ profile.role }}</p>
+    <dl>
+      <div><dt>KONUM</dt><dd>{{ profile.location }}</dd></div>
+      <div><dt>ŞU AN</dt><dd><a href="{{ profile.now.url }}" target="_blank" rel="noopener">{{ profile.now.label }}</a></dd></div>
+      {%- if profile.program %}<div><dt>PROGRAM</dt><dd>{{ profile.program }}</dd></div>{% endif %}
+      <div><dt>E-POSTA</dt><dd><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></dd></div>
+    </dl>
+    <div class="id-links">
+      <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="me noopener" aria-label="GitHub">{% include icon.html name="github" %}</a>
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" target="_blank" rel="me noopener" aria-label="LinkedIn">{% include icon.html name="linkedin" %}</a>
+      <a href="{{ '/contact/' | relative_url }}" aria-label="İletişim">{% include icon.html name="mail" %}</a>
+    </div>
+  </aside>
+
+  <div>
+    <div class="prose" data-reveal>
+      <p>Merhaba, ben İsmail. Flutter, PHP ve JavaScript ile uygulama geliştirirken kazandığım bakış açısını bugün web uygulama güvenliğinde kullanıyorum. Bir uygulamanın nasıl inşa edildiğini bilmek, nerede kırılacağını görmeyi kolaylaştırıyor.</p>
+      <p>Odak noktam web uygulamaları: kimlik doğrulama ve yetkilendirme akışları, injection sınıfı zafiyetler ve iş mantığı hataları. {{ profile.now.label }}{% if profile.program %} ve {{ profile.program }} programı{% endif %} kapsamında düzenli olarak pratik yapıyor, bu birikimi bağımsız araştırmalarla gerçek uygulamalara taşıyorum.</p>
+      <blockquote><p>Bir zafiyeti istismar etmek işin yarısı. Diğer yarısı, neden var olduğunu ve nasıl kalıcı olarak kapatılacağını açıklayabilmek.</p></blockquote>
+    </div>
+
+    <p class="block-title">ODAK ALANLARI</p>
+    <div class="focus-grid">
+      {%- for f in profile.focus %}
+      <div class="focus-card" data-reveal style="--i:{{ forloop.index0 }}"><span>{{ forloop.index | prepend: "0" }}</span><h3>{{ f.title }}</h3><p>{{ f.detail }}</p></div>
+      {%- endfor %}
+    </div>
+
+    <p class="block-title">STACK</p>
+    <dl class="stack" data-reveal>
+      {%- for s in profile.stack %}
+      <div><dt>{{ s.group }}</dt><dd>{% for i in s.items %}<span class="chip-static">{{ i }}</span>{% endfor %}</dd></div>
+      {%- endfor %}
+    </dl>
+
+    <p class="block-title">BU SİTE</p>
+    <div class="prose" data-reveal>
+      <p>Bu site; çözdüğüm lab'ların, koordineli bildirim süreci tamamlanan bulgularımın ve teknik notlarımın açık kaydı. Her write-up keşiften düzeltmeye kadar tüm süreci kapsar ve okuyanın aynı sonuca ulaşabileceği şekilde yazılır.</p>
+      <p>Yeni içerikleri <a href="{{ '/feed.xml' | relative_url }}">RSS</a> üzerinden takip edebilir, bir konuyu konuşmak için <a href="{{ '/contact/' | relative_url }}">iletişim</a> sayfasından bana ulaşabilirsin.</p>
+    </div>
+  </div>
+</div>

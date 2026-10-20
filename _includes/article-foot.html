@@ -1,0 +1,16 @@
+<footer class="article-foot">
+  <div class="end-mark">EOF</div>
+  {%- if page.tags and page.tags.size > 0 %}
+  <div class="tag-list">{% for t in page.tags %}<span class="tag tag-muted">#{{ t }}</span>{% endfor %}</div>
+  {%- endif %}
+  {%- if page.previous or page.next %}
+  <nav class="pager" aria-label="Diğer yazılar">
+    {%- if page.previous %}
+    <a class="prev" href="{{ page.previous.url | relative_url }}"><small>← ÖNCEKİ</small><strong>{{ page.previous.title }}</strong></a>
+    {%- endif %}
+    {%- if page.next %}
+    <a class="next" href="{{ page.next.url | relative_url }}"><small>SONRAKİ →</small><strong>{{ page.next.title }}</strong></a>
+    {%- endif %}
+  </nav>
+  {%- endif %}
+</footer>

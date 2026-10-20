@@ -1,9 +1,10 @@
 title: "İsmail Yerlikaya"
-tagline: "Cybersecurity Labs & Technical Notes"
-description: "İsmail Yerlikaya'nın siber güvenlik lab çözümleri, teknik write-up'ları, projeleri ve öğrenme notları."
+tagline: "Web Security · Write-ups · Research"
+description: "İsmail Yerlikaya — web uygulama güvenliği üzerine lab write-up'ları, zafiyet araştırmaları ve teknik notlar."
 url: "https://ismailyerlikaya.github.io"
 baseurl: ""
 lang: "tr-TR"
+locale: "tr_TR"
 timezone: "Europe/Istanbul"
 
 author:
@@ -12,6 +13,12 @@ author:
   github: "ismailYerlikaya"
   linkedin: "ismail-yerlikaya-57004526b"
 
+social:
+  name: "İsmail Yerlikaya"
+  links:
+    - "https://github.com/ismailYerlikaya"
+    - "https://www.linkedin.com/in/ismail-yerlikaya-57004526b/"
+
 logo: "/assets/images/favicon.svg"
 
 markdown: kramdown
@@ -19,6 +26,7 @@ highlighter: rouge
 kramdown:
   input: GFM
   syntax_highlighter: rouge
+  hard_wrap: false
 
 permalink: /blog/:year/:month/:day/:title/
 
@@ -26,17 +34,26 @@ collections:
   labs:
     output: true
     permalink: /labs/:slug/
+  research:
+    output: true
+    permalink: /research/:slug/
 
 defaults:
   - scope:
       path: ""
     values:
       layout: "page"
+      image: "/assets/images/og.png"
   - scope:
       path: ""
       type: "labs"
     values:
       layout: "lab"
+  - scope:
+      path: ""
+      type: "research"
+    values:
+      layout: "advisory"
   - scope:
       path: ""
       type: "posts"
@@ -48,8 +65,16 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
 
+feed:
+  path: feed.xml
+
+include:
+  - .well-known
+
 exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
   - vendor
+  - .bundle
+  - .jekyll-cache

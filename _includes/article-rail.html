@@ -1,0 +1,13 @@
+<aside class="article-rail">
+  <div class="rail-sticky">
+    <details class="toc" data-toc open>
+      <summary>İÇİNDEKİLER</summary>
+      <ol></ol>
+    </details>
+    <div class="rail-box">
+      <button type="button" data-copy-url>{% include icon.html name="link" %}Bağlantıyı kopyala</button>
+      <a href="#" data-top>{% include icon.html name="up" %}Başa dön</a>
+      <a href="{{ include.back_url | relative_url }}">← {{ include.back_label }}</a>
+    </div>
+  </div>
+</aside>

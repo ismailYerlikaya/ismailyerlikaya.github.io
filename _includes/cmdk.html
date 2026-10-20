@@ -1,0 +1,20 @@
+<dialog class="cmdk" id="cmdk" aria-label="Sitede ara" data-index="{{ '/search.json' | relative_url }}" data-email="{{ site.author.email }}">
+  <div class="cmdk-input">
+    {% include icon.html name="search" %}
+    <input type="text" placeholder="Write-up, not veya sayfa ara…" aria-label="Arama" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list">
+    <kbd>esc</kbd>
+  </div>
+  <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Sonuçlar"></div>
+  <div class="cmdk-foot" aria-hidden="true">
+    <span><kbd>↑</kbd><kbd>↓</kbd> gezin</span>
+    <span><kbd>↵</kbd> aç</span>
+    <span><kbd>esc</kbd> kapat</span>
+  </div>
+</dialog>
+<template id="cmdk-icons">
+  <span data-kind="page">{% include icon.html name="hash" %}</span>
+  <span data-kind="lab">{% include icon.html name="terminal" %}</span>
+  <span data-kind="research">{% include icon.html name="shield" %}</span>
+  <span data-kind="post">{% include icon.html name="note" %}</span>
+  <span data-kind="action">{% include icon.html name="link" %}</span>
+</template>

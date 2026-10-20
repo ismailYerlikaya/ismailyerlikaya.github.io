@@ -1,8 +1,40 @@
 ---
 layout: default
 title: "Blog"
-description: "Siber güvenlik, yazılım geliştirme ve öğrenme süreci üzerine teknik notlar."
+description: "Write-up formatına sığmayan teknikler, araç notları ve öğrenme sürecinden kısa kayıtlar."
 permalink: /blog/
 ---
-<section class="page-hero"><div class="container narrow"><p class="eyebrow">TECHNICAL JOURNAL</p><h1>Blog & Teknik Notlar</h1><p class="page-lead">Uzun write-up’ların dışında kalan kısa keşifler, geliştirme notları ve öğrendiklerim.</p></div></section>
-<section class="page-body"><div class="container narrow"><div class="notes-list blog-list">{% for post in site.posts %}<a href="{{ post.url | relative_url }}" class="note-row"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.%Y' }}</time><div><h2>{{ post.title }}</h2><p>{{ post.description }}</p></div><span>↗</span></a>{% endfor %}</div></div></section>
+{%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+<section class="page-hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container">
+    <p class="eyebrow"><span data-scramble>BLOG / NOTES</span></p>
+    <h1 data-anim>Blog</h1>
+    <p class="page-lead" data-anim style="--d:1">{{ page.description }}</p>
+    <div class="page-stats" data-anim style="--d:2">
+      <div><b>{{ site.posts.size }}</b><span>YAZI</span></div>
+      {%- if site.posts.size > 0 %}
+      <div><b>{{ site.posts.first.date | date: "%d.%m" }}</b><span>SON GÜNCELLEME</span></div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<section class="page-body">
+  <div class="container">
+    {%- for year in years %}
+    <p class="block-title" style="margin-top:{% if forloop.first %}0{% else %}56px{% endif %}">{{ year.name }}</p>
+    <div class="rows">
+      {%- for post in year.items %}
+      <a class="row" href="{{ post.url | relative_url }}" data-reveal style="--i:{{ forloop.index0 }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{% include date-tr.html date=post.date %}</time>
+        <div><h2>{{ post.title }}</h2><p>{{ post.description }}</p></div>
+        <span class="row-go">{% include read-time.html content=post.content %}</span>
+      </a>
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <p class="lempty">Henüz yazı yok.</p>
+    {%- endfor %}
+  </div>
+</section>

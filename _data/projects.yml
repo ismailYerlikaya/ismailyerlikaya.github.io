@@ -1,0 +1,22 @@
+# Projects sayfası bu listeden oluşturulur. state: active | planned
+- name: "ismailyerlikaya.github.io"
+  kind: "WEB"
+  state: active
+  status: "Aktif"
+  description: "Bu site. Jekyll üzerinde çalışan, framework kullanmayan bir write-up platformu: komut paletiyle site içi arama, otomatik içindekiler, okuma ilerlemesi ve karanlık/aydınlık tema."
+  tech: ["Jekyll", "Liquid", "Vanilla JS", "CSS"]
+  url: "https://github.com/ismailYerlikaya/ismailyerlikaya.github.io"
+
+- name: "Web Security Notes"
+  kind: "SECURITY"
+  state: planned
+  status: "Planlandı"
+  description: "OWASP kategorilerini küçük, tekrar üretilebilir PoC'ler ve her biri için savunma notlarıyla bir araya getiren bir başvuru arşivi."
+  tech: ["OWASP", "Markdown", "Secure Coding"]
+
+- name: "Flutter Experiments"
+  kind: "MOBILE"
+  state: planned
+  status: "Planlandı"
+  description: "Mobil geliştirmede denediğim mimari ve arayüz yaklaşımları; ileride mobil uygulama güvenliği testleri için bir zemin."
+  tech: ["Flutter", "Dart", "Firebase"]
