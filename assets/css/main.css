@@ -1040,6 +1040,15 @@ kbd, .kbd {
 .footer-cols a:hover { color: var(--accent); }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 64px; padding: 22px 0; color: var(--muted); border-top: 1px solid var(--line); font: 400 .74rem var(--mono); }
 .footer-bottom span { display: inline-flex; align-items: center; gap: 8px; }
+.footer-quote {
+  text-align: center;
+  font-size: .75rem;
+  font-style: italic;
+  color: var(--faint);
+  letter-spacing: .02em;
+  padding: 12px var(--gutter) 0;
+}
+
 .footer-mark {
   margin: 8px 0 -.2em;
   color: transparent;
