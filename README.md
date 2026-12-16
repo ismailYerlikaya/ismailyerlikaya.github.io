@@ -10,7 +10,8 @@ Jekyll + GitHub Pages; framework yok, tek CSS ve tek JS dosyası.
 | `_labs/` | Lab write-up'ları | `/labs/<slug>/` |
 | `_research/` | Koordineli bildirimi tamamlanmış bulgular | `/research/<slug>/` |
 | `_posts/` | Blog / kısa notlar | `/blog/YYYY/AA/GG/<başlık>/` |
-| `_data/profile.yml` | Rol, "şu an", odak alanları, stack, kayan konu şeridi | Ana sayfa, Hakkımda |
+| `_data/profile.yml` | Rol, "şu an", deneyim, eğitim, sertifika, odak alanları, stack, kayan konu şeridi | Ana sayfa, Hakkımda |
+| `cv.pdf` | CV; güncellemek için aynı adla üzerine yaz | `/cv.pdf` |
 | `_data/projects.yml` | Projeler listesi | `/projects/` |
 | `_templates/` | Kopyalanacak hazır şablonlar (yayınlanmaz) | — |
 

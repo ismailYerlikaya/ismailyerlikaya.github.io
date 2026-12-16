@@ -1,4 +1,18 @@
 # Projects sayfası bu listeden oluşturulur. state: active | planned
+- name: "AI-Assisted Vulnerability Detection System"
+  kind: "SECURITY"
+  state: active
+  status: "Geliştiriliyor"
+  description: "Bitirme projem. Burp Suite trafiğini yerel bir LLM ile SQL injection ve XSS için test eden, Go ile yazılan bir DAST aracı. Model, RAG ve tool calling ile destekleniyor."
+  tech: ["Go", "Local LLM", "RAG", "Burp Suite"]
+
+- name: "Autonomous Bug Bounty Framework"
+  kind: "SECURITY"
+  state: active
+  status: "Kişisel araç"
+  description: "JavaScript dosyalarından uç nokta çıkaran bir Chrome eklentisi ile Burp Suite ve Caido trafiğini analiz eden LLM ajanları."
+  tech: ["Go", "Claude", "MCP", "Burp Suite", "Caido"]
+
 - name: "ismailyerlikaya.github.io"
   kind: "WEB"
   state: active

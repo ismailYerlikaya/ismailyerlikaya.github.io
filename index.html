@@ -7,6 +7,7 @@ body_class: home
 {%- assign stream = site.labs | concat: site.posts | concat: site.research | sort: "date" | reverse -%}
 {%- assign profile = site.data.profile -%}
 {%- assign n = 2 -%}
+{%- capture cv_url %}{% include cv-url.html %}{% endcapture -%}
 
 <section class="hero" data-spot-area>
   <div class="grid-bg" aria-hidden="true"></div>
@@ -17,11 +18,15 @@ body_class: home
         <span class="live-dot" aria-hidden="true"></span><span class="pill-label">ŞU AN</span><b>{{ profile.now.label }}</b>{% include icon.html name="arrow" %}
       </a>
       <p class="eyebrow"><span data-scramble>OFFENSIVE WEB SECURITY</span></p>
-      <h1 class="display" data-anim style="--d:1">Web uygulamalarına <span class="serif-em">saldırgan gözüyle</span> bakıyorum.</h1>
-      <p class="hero-lead" data-anim style="--d:2">Ben <strong>{{ site.author.name }}</strong>. Web uygulama güvenliği üzerine çalışıyorum; çözdüğüm lab'ları, bulduğum zafiyetleri ve teknik notlarımı burada keşiften düzeltmeye kadar uçtan uca write-up'lar olarak yayınlıyorum.</p>
+      <h1 class="display" data-anim style="--d:1">{{ site.author.name }}</h1>
+      <p class="hero-tagline" data-anim style="--d:1">Web uygulamalarına <span class="serif-em">saldırgan gözüyle</span> bakıyorum.</p>
+      <p class="hero-lead" data-anim style="--d:2">Bilgisayar mühendisliği öğrencisi ve bağımsız güvenlik araştırmacısıyım. Bug bounty programlarında <strong>19 doğrulanmış zafiyet</strong>, açık kaynak projelerde <strong>3 High seviye advisory</strong>. Çözdüğüm lab'ları, bulduğum zafiyetleri ve teknik notlarımı burada keşiften düzeltmeye kadar uçtan uca write-up'lar olarak yayınlıyorum.</p>
       <div class="hero-actions" data-anim style="--d:3">
         <a class="btn btn-primary" href="{{ '/labs/' | relative_url }}">Write-up'ları incele {% include icon.html name="arrow" %}</a>
         <a class="btn btn-ghost" href="{{ '/about/' | relative_url }}">Hakkımda</a>
+        {%- if cv_url != "" %}
+        <a class="btn btn-ghost" href="{{ cv_url }}" target="_blank" rel="noopener" aria-label="CV (PDF, yeni sekmede açılır)">{% include icon.html name="note" %}CV</a>
+        {%- endif %}
         <span class="hero-hint"><kbd data-mod>Ctrl</kbd><kbd>K</kbd> ile ara</span>
       </div>
     </div>

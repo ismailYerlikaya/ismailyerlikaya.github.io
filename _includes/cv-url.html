@@ -1,0 +1,3 @@
+{%- comment -%} CV dosyası depoda varsa adresini yazar, yoksa boş döner; böylece kırık bağlantı oluşmaz. {%- endcomment -%}
+{%- assign cv_file = site.static_files | where: "path", site.data.profile.cv | first -%}
+{%- if cv_file -%}{{ cv_file.path | relative_url }}{%- endif -%}

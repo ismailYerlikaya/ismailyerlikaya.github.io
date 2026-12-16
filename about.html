@@ -7,6 +7,7 @@ wide: true
 prose: false
 ---
 {%- assign profile = site.data.profile -%}
+{%- capture cv_url %}{% include cv-url.html %}{% endcapture -%}
 <div class="about-layout">
   <aside class="id-card spot" data-reveal>
     <div class="grid-bg" aria-hidden="true"></div>
@@ -20,6 +21,9 @@ prose: false
       {%- if profile.program %}<div><dt>PROGRAM</dt><dd>{{ profile.program }}</dd></div>{% endif %}
       <div><dt>E-POSTA</dt><dd><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></dd></div>
     </dl>
+    {%- if cv_url != "" %}
+    <a class="btn btn-primary id-cv" href="{{ cv_url }}" target="_blank" rel="noopener">{% include icon.html name="note" %}CV'yi görüntüle</a>
+    {%- endif %}
     <div class="id-links">
       <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="me noopener" aria-label="GitHub">{% include icon.html name="github" %}</a>
       <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" target="_blank" rel="me noopener" aria-label="LinkedIn">{% include icon.html name="linkedin" %}</a>
@@ -29,10 +33,14 @@ prose: false
 
   <div>
     <div class="prose" data-reveal>
-      <p>Merhaba, ben İsmail. Flutter, PHP ve JavaScript ile uygulama geliştirirken kazandığım bakış açısını bugün web uygulama güvenliğinde kullanıyorum. Bir uygulamanın nasıl inşa edildiğini bilmek, nerede kırılacağını görmeyi kolaylaştırıyor.</p>
-      <p>Odak noktam web uygulamaları: kimlik doğrulama ve yetkilendirme akışları, injection sınıfı zafiyetler ve iş mantığı hataları. {{ profile.now.label }}{% if profile.program %} ve {{ profile.program }} programı{% endif %} kapsamında düzenli olarak pratik yapıyor, bu birikimi bağımsız araştırmalarla gerçek uygulamalara taşıyorum.</p>
+      <p>Merhaba, ben İsmail. Karabük Üniversitesi'nde bilgisayar mühendisliği okuyorum. Yazılım geliştirirken kazandığım bakış açısını bugün web uygulama güvenliğinde kullanıyorum. Bir uygulamanın nasıl inşa edildiğini bilmek, nerede kırılacağını görmeyi kolaylaştırıyor.</p>
+      <p>Odak noktam web uygulamaları: kimlik doğrulama ve yetkilendirme akışları, injection sınıfı zafiyetler ve iş mantığı hataları. {{ profile.now.label }}{% if profile.program %} ve {{ profile.program }} programı{% endif %} ile düzenli olarak pratik yapıyor, bu birikimi bug bounty programlarında ve açık kaynak projelerde gerçek uygulamalara taşıyorum.</p>
       <blockquote><p>Bir zafiyeti istismar etmek işin yarısı. Diğer yarısı, neden var olduğunu ve nasıl kalıcı olarak kapatılacağını açıklayabilmek.</p></blockquote>
     </div>
+
+    {% include timeline.html title="DENEYİM" items=profile.experience %}
+    {% include timeline.html title="EĞİTİM" items=profile.education %}
+    {% include timeline.html title="SERTİFİKALAR" items=profile.certificates %}
 
     <p class="block-title">ODAK ALANLARI</p>
     <div class="focus-grid">

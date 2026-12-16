@@ -3,6 +3,7 @@ layout: null
 permalink: /search.json
 sitemap: false
 ---
+{%- capture cv_url %}{% include cv-url.html %}{% endcapture -%}
 {%- assign labs = site.labs | sort: "order" | reverse -%}
 {%- assign research = site.research | sort: "date" | reverse -%}
 {
@@ -13,6 +14,9 @@ sitemap: false
     { "title": "Blog", "url": {{ "/blog/" | relative_url | jsonify }} },
     { "title": "Projects", "url": {{ "/projects/" | relative_url | jsonify }} },
     { "title": "Hakkımda", "url": {{ "/about/" | relative_url | jsonify }} },
+    {%- if cv_url != "" %}
+    { "title": "CV — özgeçmiş (PDF)", "text": "cv resume özgeçmiş", "url": {{ cv_url | jsonify }} },
+    {%- endif %}
     { "title": "İletişim", "url": {{ "/contact/" | relative_url | jsonify }} }
   ],
   "labs": [

@@ -1,0 +1,9 @@
+{%- comment -%} Parametreler: title, items (profile.yml içindeki liste). Liste boşsa hiçbir şey basmaz. {%- endcomment -%}
+{%- if include.items and include.items.size > 0 %}
+<p class="block-title">{{ include.title }}</p>
+<dl class="stack cv-list" data-reveal>
+  {%- for i in include.items %}
+  <div><dt>{{ i.date }}</dt><dd><h3>{% if i.url %}<a href="{{ i.url }}" target="_blank" rel="noopener">{{ i.title }} ↗</a>{% else %}{{ i.title }}{% endif %}</h3>{% if i.place %}<span>{{ i.place }}</span>{% endif %}{% if i.detail %}<p>{{ i.detail }}</p>{% endif %}</dd></div>
+  {%- endfor %}
+</dl>
+{%- endif %}
