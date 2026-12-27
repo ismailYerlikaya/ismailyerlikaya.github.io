@@ -17,15 +17,21 @@ cv: "/cv.pdf"
 #     place: "Okul / şirket / kurum"
 #     detail: "İsteğe bağlı tek cümle"
 #     url: "İsteğe bağlı doğrulama bağlantısı"
+#     links: isteğe bağlı liste; her öğe { label: "...", url: "..." }
 experience:
   - date: "May 2026 — bugün"
     title: "Bağımsız Güvenlik Araştırmacısı"
     place: "Bug bounty ve açık kaynak"
-    detail: "Bug bounty programlarında 4'ü High olmak üzere 19 doğrulanmış zafiyet; BtcTurk ve Arçelik Hall of Fame. Açık kaynak Journiv projesinde, biri uzaktan kod çalıştırmaya varan 2 High seviye advisory."
+    detail: "Trendyol, Hepsiburada, BtcTurk ve Arçelik tarafından ödüllendirilen ya da kabul edilen, 1'i Critical 19 zafiyet; BtcTurk ve Arçelik Hall of Fame. Bulgular bulut depolama, yetkilendirme (IDOR), kimlik doğrulama (JWT) ve ödeme akışlarını (3-D Secure) kapsıyor. Açık kaynak Journiv projesinde 2 High seviye zafiyet: uzaktan kod çalıştırmaya varan path traversal (CVSS 8.8) ve stored XSS (CVSS 7.3)."
+    links:
+      - { label: "BtcTurk Hall of Fame", url: "https://kripto.btcturk.com/odul-avciligi" }
+      - { label: "Arçelik Hall of Fame", url: "https://www.arcelikglobal.com/en/vulnerability-disclosure-hall-of-fame/2026-vulnerability-disclosure-hall-of-fame/" }
+      - { label: "GHSA-m9gj-q3qc-w8mc", url: "https://github.com/journiv/journiv-app/security/advisories/GHSA-m9gj-q3qc-w8mc" }
+      - { label: "GHSA-3h7f-xrwc-q6vv", url: "https://github.com/journiv/journiv-app/security/advisories/GHSA-3h7f-xrwc-q6vv" }
   - date: "Haz — Ağu 2026"
     title: "Application Security Stajyeri"
     place: "PeakCyber"
-    detail: "Go, React ve Python ile yazılmış 4 açık kaynak projede kod incelemesi ve 7 özel Semgrep kuralı. MLflow'da, düzeltmesi ana projeye alınan High seviye (CVSS 8.8) yetkilendirme açığı."
+    detail: "Go, React ve Python ile yazılmış 4 açık kaynak projede kod incelemesi ve 7 özel Semgrep kuralı. MLflow'un 12 API uç noktasını etkileyen, 3.16.0 sürümünde düzeltilen High seviye (CVSS 8.8) yetkilendirme açığı."
   - date: "Eyl 2024 — Oca 2026"
     title: "Yarı Zamanlı Yazılım Geliştirici"
     place: "Karabük Üniversitesi Bilgi İşlem"
@@ -53,12 +59,16 @@ focus:
     detail: "REST uçları, token yapıları ve iş mantığı hataları"
   - title: "Secure Code Review"
     detail: "Go, Python ve JavaScript kod tabanlarında kaynak kod analizi ve özel Semgrep kuralları"
+  - title: "Cloud Storage Security"
+    detail: "Azure Blob, OpenStack Swift ve S3 yapılandırma hataları, açığa çıkan kimlik bilgileri"
+  - title: "Payment Security"
+    detail: "3-D Secure akışları, postMessage doğrulaması ve ödeme sonucu manipülasyonu"
 
 stack:
   - group: "Araçlar"
     items: ["Burp Suite", "Caido", "Semgrep", "Docker", "Kali Linux", "Git"]
   - group: "Geliştirme"
-    items: ["Go", "Python", "JavaScript / React", "SQL", "PHP", "Flutter / Dart"]
+    items: ["Go", "Python", "JavaScript / React", "SQL (PostgreSQL)", "PHP", "Flutter / Dart"]
 
 # Ana sayfadaki kayan konu şeridi
 topics:

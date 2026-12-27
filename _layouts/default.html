@@ -24,6 +24,9 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap">
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ asset_version }}">
     <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ asset_version }}" defer></script>
+    <script type="speculationrules">
+      { "prefetch": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/*.*" } }] }, "eagerness": "moderate" }] }
+    </script>
   </head>
   <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
     {% include header.html %}

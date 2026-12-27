@@ -2,7 +2,7 @@
 <a class="skip-link" href="#main">İçeriğe geç</a>
 <header class="site-header">
   <div class="container nav-wrap">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — ana sayfa">
+    <a class="brand" href="{{ '/' | relative_url }}">
       <span class="brand-mark">{% include icon.html name="logo" %}</span>
       <span class="brand-name">{{ site.title }}</span>
       <span class="brand-sub">security.log</span>
@@ -18,8 +18,8 @@
       {%- endif %}
     </nav>
     <div class="nav-tools">
-      <button class="search-trigger" type="button" data-cmdk-open aria-label="Sitede ara">
-        {% include icon.html name="search" %}<span class="label">Ara</span><span class="keys"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span>
+      <button class="search-trigger" type="button" data-cmdk-open>
+        {% include icon.html name="search" %}<span class="label">Ara</span><span class="keys" aria-hidden="true"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span>
       </button>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Temayı değiştir" title="Temayı değiştir">
         {% include icon.html name="sun" %}{% include icon.html name="moon" %}

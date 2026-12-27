@@ -24,6 +24,14 @@ Jekyll + GitHub Pages; framework yok, tek CSS ve tek JS dosyası.
 Ekran görüntüleri `assets/images/labs/<slug>/` altına konur; yazıdaki görsellere tıklanınca büyütülür.
 Yayınlamadan önce oturum çerezleri, token'lar, gerçek IP'ler ve kişisel veriler maskelenmeli.
 
+### Süslü parantez içeren payload'lar
+
+Jekyll, yazılardaki çift süslü parantezli ifadeleri şablon kodu sanıp siler. Böyle bir payload'ı `raw` ile sar:
+
+```text
+{% raw %}{{7*7}}{% endraw %}
+```
+
 ### Markdown ekstraları
 
 ```markdown

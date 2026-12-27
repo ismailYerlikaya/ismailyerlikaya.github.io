@@ -120,7 +120,7 @@ output = f"<script>var searchTerms = {safe};</script>"
 Daha güvenli alternatif, değeri HTML özniteliğinde tutup JavaScript'ten okumaktır:
 
 ```html
-<div id="data" data-search="{{ user_input | e }}"></div>
+<div id="data" data-search="{% raw %}{{ user_input | e }}{% endraw %}"></div>
 <script>
   var searchTerms = document.getElementById('data').dataset.search;
 </script>

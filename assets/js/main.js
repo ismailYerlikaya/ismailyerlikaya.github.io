@@ -90,16 +90,17 @@
       ta.remove();
     });
   }
+  function copyFailed() { toast('Kopyalanamadı'); }
   $$('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       copyText(btn.getAttribute('data-copy')).then(function () {
         toast(btn.getAttribute('data-copy-msg') || 'Panoya kopyalandı');
-      });
+      }, copyFailed);
     });
   });
   $$('[data-copy-url]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      copyText(location.href.split('#')[0]).then(function () { toast('Bağlantı kopyalandı'); });
+      copyText(location.href.split('#')[0]).then(function () { toast('Bağlantı kopyalandı'); }, copyFailed);
     });
   });
   $$('[data-top]').forEach(function (a) {
@@ -225,8 +226,11 @@
       used[h.id] = true;
     });
     if (location.hash) {
-      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (target) target.scrollIntoView();
+      // A malformed hash (#%) makes decodeURIComponent throw; it must not stop the rest of the script.
+      var hashId = location.hash.slice(1);
+      try { hashId = decodeURIComponent(hashId); } catch (e) { /* use the raw value */ }
+      var target = document.getElementById(hashId) || document.getElementById(slugify(hashId));
+      if (target) target.scrollIntoView({ behavior: 'instant' });
     }
 
     if (toc) {
@@ -268,7 +272,7 @@
       a.setAttribute('aria-label', 'Bu başlığın bağlantısı');
       a.textContent = '#';
       a.addEventListener('click', function () {
-        copyText(location.href.split('#')[0] + '#' + h.id).then(function () { toast('Başlık bağlantısı kopyalandı'); });
+        copyText(location.href.split('#')[0] + '#' + h.id).then(function () { toast('Başlık bağlantısı kopyalandı'); }, copyFailed);
       });
       h.appendChild(a);
     });
@@ -284,6 +288,7 @@
       box.appendChild(pre);
     }
     if ($('.code-head', box)) return;
+    pre.tabIndex = 0; // lets keyboard users scroll long lines
     var m = (box.className + ' ' + (($('code', pre) || pre).className || '')).match(/language-([\w+-]+)/);
     var key = m ? m[1].toLowerCase() : 'text';
     var head = document.createElement('div');
@@ -299,7 +304,7 @@
         btn.classList.add('is-copied');
         label.textContent = 'Kopyalandı';
         setTimeout(function () { btn.classList.remove('is-copied'); label.textContent = 'Kopyala'; }, 1600);
-      });
+      }, copyFailed);
     });
   });
 
@@ -388,9 +393,9 @@
   var email = dlg.getAttribute('data-email');
   var actions = [
     { kind: 'action', group: 'Eylemler', title: 'Temayı değiştir', meta: 'karanlık / aydınlık', run: toggleTheme },
-    { kind: 'action', group: 'Eylemler', title: 'Sayfa bağlantısını kopyala', meta: 'url', run: function () { copyText(location.href.split('#')[0]).then(function () { toast('Bağlantı kopyalandı'); }); } }
+    { kind: 'action', group: 'Eylemler', title: 'Sayfa bağlantısını kopyala', meta: 'url', run: function () { copyText(location.href.split('#')[0]).then(function () { toast('Bağlantı kopyalandı'); }, copyFailed); } }
   ];
-  if (email) actions.push({ kind: 'action', group: 'Eylemler', title: 'E-posta adresini kopyala', meta: email, run: function () { copyText(email).then(function () { toast('E-posta adresi kopyalandı'); }); } });
+  if (email) actions.push({ kind: 'action', group: 'Eylemler', title: 'E-posta adresini kopyala', meta: email, run: function () { copyText(email).then(function () { toast('E-posta adresi kopyalandı'); }, copyFailed); } });
 
   var GROUP_ORDER = ['Son içerik', 'Write-ups', 'Research', 'Blog', 'Sayfalar', 'Eylemler'];
   var GROUP_LABELS = { 'Son içerik': 'SON İÇERİK', 'Write-ups': 'WRITE-UPS', 'Research': 'RESEARCH', 'Blog': 'BLOG', 'Sayfalar': 'SAYFALAR', 'Eylemler': 'EYLEMLER' };

@@ -3,7 +3,7 @@
 <p class="block-title">{{ include.title }}</p>
 <dl class="stack cv-list" data-reveal>
   {%- for i in include.items %}
-  <div><dt>{{ i.date }}</dt><dd><h3>{% if i.url %}<a href="{{ i.url }}" target="_blank" rel="noopener">{{ i.title }} ↗</a>{% else %}{{ i.title }}{% endif %}</h3>{% if i.place %}<span>{{ i.place }}</span>{% endif %}{% if i.detail %}<p>{{ i.detail }}</p>{% endif %}</dd></div>
+  <div><dt>{{ i.date }}</dt><dd><h3>{% if i.url %}<a href="{{ i.url }}" target="_blank" rel="noopener">{{ i.title }} ↗</a>{% else %}{{ i.title }}{% endif %}</h3>{% if i.place %}<span>{{ i.place }}</span>{% endif %}{% if i.detail %}<p>{{ i.detail }}</p>{% endif %}{% if i.links %}<div class="cv-links">{% for l in i.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} ↗</a>{% endfor %}</div>{% endif %}</dd></div>
   {%- endfor %}
 </dl>
 {%- endif %}

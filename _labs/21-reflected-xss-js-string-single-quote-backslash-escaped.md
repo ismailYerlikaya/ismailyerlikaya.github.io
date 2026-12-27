@@ -96,7 +96,7 @@ output = f"<script>var searchTerms = {safe_value};</script>"
 Daha güvenli yaklaşım, değeri bir `data-*` özniteliğine HTML kodlanmış olarak yazmak ve JavaScript'ten oradan okumaktır:
 
 ```html
-<input type="hidden" id="search-data" data-terms="{{ user_input | e }}">
+<input type="hidden" id="search-data" data-terms="{% raw %}{{ user_input | e }}{% endraw %}">
 <script>
   var searchTerms = document.getElementById('search-data').dataset.terms;
 </script>
