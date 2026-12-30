@@ -15,7 +15,7 @@ permalink: /research/
     <div class="page-stats" data-anim style="--d:2">
       {%- if items.size > 0 %}
       <div><b>{{ items.size }}</b><span>ADVISORY</span></div>
-      <div><b>{{ cves.size }}</b><span>CVE</span></div>
+      {% if cves.size > 0 %}<div><b>{{ cves.size }}</b><span>CVE</span></div>{% endif %}
       {%- endif %}
       <div><b>90</b><span>GÜN / BİLDİRİM PENCERESİ</span></div>
       <div><b>CVD</b><span>KOORDİNELİ BİLDİRİM</span></div>

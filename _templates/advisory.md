@@ -3,7 +3,8 @@
 # Yalnızca koordineli bildirim süreci tamamlandıktan sonra yayımla.
 title: "Stored XSS in Example CMS profile field"
 slug: example-cms-stored-xss          # URL: /research/example-cms-stored-xss/
-advisory_id: "IY-2026-001"
+advisory_id: "IY-2026-001"            # ya da GHSA-xxxx-xxxx-xxxx
+advisory_url: "https://..."           # opsiyonel, resmî advisory bağlantısı
 cve: "CVE-2026-XXXXX"                 # yoksa satırı sil
 vendor: "Example Corp"
 product: "Example CMS"

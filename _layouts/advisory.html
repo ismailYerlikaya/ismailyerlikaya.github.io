@@ -20,7 +20,7 @@ layout: default
       <p class="page-lead" data-anim style="--d:2">{{ page.description }}</p>
       {%- endif %}
       <dl class="meta-grid" data-anim style="--d:3">
-        {%- if page.advisory_id %}<div><dt>ID</dt><dd>{{ page.advisory_id }}</dd></div>{% endif %}
+        {%- if page.advisory_id %}<div><dt>ID</dt><dd>{% if page.advisory_url %}<a href="{{ page.advisory_url }}" target="_blank" rel="noopener">{{ page.advisory_id }} {% include icon.html name="external" %}</a>{% else %}{{ page.advisory_id }}{% endif %}</dd></div>{% endif %}
         {%- if page.vendor or page.product %}<div><dt>ÜRÜN</dt><dd>{{ page.vendor }}{% if page.vendor and page.product %} · {% endif %}{{ page.product }}</dd></div>{% endif %}
         {%- if page.affected %}<div><dt>ETKİLENEN</dt><dd>{{ page.affected }}</dd></div>{% endif %}
         {%- if page.fixed %}<div><dt>DÜZELTİLDİ</dt><dd>{{ page.fixed }}</dd></div>{% endif %}
